@@ -1,0 +1,28 @@
+[
+  {
+    "label": "Worktree: setup",
+    "command": "echo '--- Worktree ready ---' && git status && git branch --show-current && echo '' && echo 'Available plans:' && ls .claude/archon/plans/*.plan.md 2>/dev/null || echo '  (none yet — create one with /create-prd)'",
+    "tags": ["create_worktree"]
+  },
+  {
+    "label": "Worktree: install dependencies",
+    "command": "npm install 2>&1 | tail -5 && echo 'Dependencies ready.'",
+    "tags": ["create_worktree"]
+  },
+  {
+    "label": "Validate: type-check",
+    "command": "npm run type-check 2>&1"
+  },
+  {
+    "label": "Validate: full (type-check + lint + build)",
+    "command": "npm run validate 2>&1"
+  },
+  {
+    "label": "Git: diff from main",
+    "command": "git diff --stat $(git merge-base HEAD main 2>/dev/null || echo 'HEAD~5')..HEAD"
+  },
+  {
+    "label": "Git: log from main",
+    "command": "git log --oneline $(git merge-base HEAD main 2>/dev/null || echo 'HEAD~5')..HEAD"
+  }
+]
